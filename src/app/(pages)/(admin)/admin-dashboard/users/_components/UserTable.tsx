@@ -30,7 +30,7 @@ import {
   useUpdateUser,
   useDeleteUser,
 } from "@/controllers/users/users-controller";
-import { User } from "@prisma/client";
+import { User } from "@/generated/prisma/client";
 
 export function UserTable() {
   const { toast } = useToast();

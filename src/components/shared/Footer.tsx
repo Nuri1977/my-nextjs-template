@@ -27,6 +27,7 @@ export function Footer() {
                   src="/logo/logo.png"
                   alt="Company Logo"
                   fill
+                  sizes="40px"
                   className="object-contain"
                 />
               </div>

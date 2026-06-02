@@ -6,31 +6,19 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
+
   images: {
-    domains: [
-      "plus.unsplash.com",
-      "images.unsplash.com",
-      "randomuser.me",
-      "media.istockphoto.com",
-      "utfs.io", // For UploadThing file storage
-      "uploadthing.com", // Alternative UploadThing domain
-      "files.uploadthing.com", // Another UploadThing domain pattern
-    ],
     remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "utfs.io",
-        port: "",
-        pathname: "/**",
-      },
+      { protocol: "https", hostname: "plus.unsplash.com" },
+      { protocol: "https", hostname: "images.unsplash.com" },
+      { protocol: "https", hostname: "randomuser.me" },
+      { protocol: "https", hostname: "media.istockphoto.com" },
+      { protocol: "https", hostname: "utfs.io" },
+      { protocol: "https", hostname: "uploadthing.com" },
+      { protocol: "https", hostname: "files.uploadthing.com" },
       {
         protocol: "https",
         hostname: "*.utfs.io",
-        port: "",
-        pathname: "/**",
       },
     ],
   },

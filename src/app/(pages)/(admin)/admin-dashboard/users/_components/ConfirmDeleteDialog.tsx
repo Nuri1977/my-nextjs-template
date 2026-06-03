@@ -12,7 +12,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { useToast } from "@/hooks/use-toast";
-import { User } from "@prisma/client";
+import { User } from "@/generated/prisma/client";
 import { useDeleteUser } from "@/controllers/users/users-controller";
 
 interface ConfirmDeleteDialogProps {

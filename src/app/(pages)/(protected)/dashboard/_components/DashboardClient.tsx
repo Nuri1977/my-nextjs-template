@@ -4,7 +4,7 @@ import { useState } from "react";
 import AccountInfo from "./AccountInfo";
 import ProfileForm from "./ProfileForm";
 import { Button } from "@/components/ui/button";
-import { User } from "@prisma/client";
+import { User } from "@/generated/prisma/client";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 import { useToast } from "@/hooks/use-toast";

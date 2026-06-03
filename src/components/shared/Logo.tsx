@@ -19,6 +19,7 @@ const Logo: React.FC<LogoProps> = ({
       width={56}
       height={58}
       priority
+      style={{ width: "auto", height: "auto" }}
       className="rounded-md shadow-sm"
       />
       {/* <span className="font-bold text-lg text-primary hidden sm:inline">{label}</span> */}

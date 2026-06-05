@@ -1,28 +1,28 @@
 # **Project Context: Next.js Starter Template**
 
 ## **1. Project Overview**
-This project is a production-ready **Next.js 15.2** starter template designed to accelerate web application development. It comes pre-configured with essential tooling, authentication, database integration, and a robust UI component library.
+This project is a production-ready **Next.js 16** starter template designed to accelerate web application development. It comes pre-configured with essential tooling, authentication, database integration, and a robust UI component library.
 
 *   **Name**: `my-nextjs-template`
-*   **Framework**: Next.js 15.2 (App Router)
+*   **Framework**: Next.js 16 (App Router)
 *   **Language**: TypeScript
 *   **Styling**: Tailwind CSS + shadcn/ui + Radix UI
-*   **Database**: PostgreSQL + Prisma ORM
+*   **Database**: PostgreSQL + Prisma ORM 7 (with `@prisma/adapter-pg`)
 *   **Authentication**: Better Auth
 *   **Testing**: Jest + React Testing Library
 
 ## **2. Tech Stack & Dependencies**
-*   **Core**: `next`, `react`, `react-dom`
+*   **Core**: `next` (^16), `react` (^19), `react-dom` (^19)
 *   **Language**: `typescript`
 *   **Styling**: `tailwindcss`, `tailwindcss-animate`, `class-variance-authority`, `clsx`, `tailwind-merge`
 *   **UI Components**: `@radix-ui/*`, `lucide-react` (Icons), `recharts` (Charts)
 *   **Forms & Validation**: `react-hook-form`, `@hookform/resolvers`, `zod`
 *   **Data Fetching**: `@tanstack/react-query`, `axios`
-*   **Database**: `@prisma/client`, `prisma`
+*   **Database**: `@prisma/client` (^7), `@prisma/adapter-pg` (^7), `prisma` (^7), `pg`
 *   **Authentication**: `better-auth`, `bcryptjs`
-*   **File Uploads**: `uploadthing`, `@uploadthing/react`
-*   **Email**: `react-email`, `@react-email/components`, `nodemailer`
-*   **Utilities**: `date-fns`
+*   **File Uploads**: `uploadthing` (^7.7.4), `@uploadthing/react` (^7.3.3)
+*   **Email**: `react-email`, `@react-email/components`, `@react-email/render`, `nodemailer`
+*   **Utilities**: `date-fns`, `dotenv`
 
 ## **3. Project Structure**
 ```
@@ -74,7 +74,7 @@ my-nextjs-template/
 *   **Form Optimization**: Forms must be optimized for mobile input with proper keyboard types and validation.
 *   **Performance**: Ensure fast loading on mobile networks with optimized assets and lazy loading.
 
-### **Next.js 15.2.3 Specific Requirements**
+### **Next.js 16 Specific Requirements**
 *   **Async Request APIs**: APIs that rely on request-specific data are now asynchronous (e.g., `cookies()`, `headers()`).
 *   **Dynamic Route Segments**: Route Handler `params` are now **Promises** that must be awaited.
     ```typescript
@@ -160,8 +160,14 @@ my-nextjs-template/
 *   **Documentation**: See [Authentication Features](features/authentication.md) for full details.
 
 ### **Database (`prisma/schema.prisma`)**
-*   **ORM**: Prisma.
-*   **Provider**: PostgreSQL.
+*   **ORM**: Prisma v7.
+*   **Provider**: PostgreSQL (via `@prisma/adapter-pg` driver adapter).
+*   **Client Import**: Always import from `@/generated/prisma/client` (generated path), **not** from `@prisma/client` directly.
+    ```typescript
+    import { PrismaClient } from "@/generated/prisma/client";
+    ```
+*   **Adapter**: `PrismaPg` from `@prisma/adapter-pg` is used in `src/lib/prisma.ts` for the native pg driver connection.
+*   **Config File**: `prisma.config.ts` at the project root configures schema path, migrations path, seed script, and database URL.
 *   **Documentation**: See [Database Features](features/database.md) for full details.
 
 ### **UI & Design System**
@@ -181,10 +187,14 @@ my-nextjs-template/
 
 ### **Scripts**
 *   `npm run dev`: Start development server (Port 3000).
-*   `npm run build`: Generate Prisma client and build for production.
-*   `npm run lint`: Run ESLint.
+*   `npm run build`: Generate Prisma client (`prisma generate`) and build for production.
+*   `npm run lint`: Run ESLint (standalone `eslint`, not `next lint`).
 *   `npm run test`: Run Jest tests.
+*   `npm run test:watch`: Run Jest in watch mode.
+*   `npm run test:coverage`: Run Jest with coverage report.
+*   `npm run test:ci`: Run Jest in CI mode with coverage and limited workers.
 *   `npm run typecheck`: Run TypeScript compiler check.
+*   `postinstall` (auto): Cleans up unnecessary `.md` and `.d.cts` files from UploadThing packages to avoid build issues.
 
 ### **Adding New Features**
 1.  **Database**: Update `prisma/schema.prisma` and run `npx prisma migrate dev`.
